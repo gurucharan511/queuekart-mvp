@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #008080;
+  --color-brand-light: #00a0a0;
+  --color-brand-dark: #006060;
+
+  --color-status-pending: #fbbf24;
+  --color-status-confirmed: #3b82f6;
+  --color-status-packing: #8b5cf6;
+  --color-status-ready: #10b981;
+  --color-status-error: #ef4444;
+
+  --background-image-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f172a;
+    --foreground: #f8fafc;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-white/20 dark:border-slate-700/30 shadow-xl;
+  }
+
+  .glass-morphism {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .neomorphic-outset {
+    box-shadow: 6px 6px 12px #d1d5db, -6px -6px 12px #ffffff;
+  }
+
+  .neomorphic-inset {
+    box-shadow: inset 6px 6px 12px #d1d5db, inset -6px -6px 12px #ffffff;
+  }
+}
